@@ -1,0 +1,2 @@
+Topic: pases	TopicId: jEE_YgzVTPqM_UFs58sdSw	PartitionCount: 1	ReplicationFactor: 1	Configs: min.insync.replicas=1,segment.bytes=1073741824
+	Topic: pases	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 

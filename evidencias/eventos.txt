@@ -1,0 +1,3 @@
+Partition:0	Offset:0	{"jugador":8,"minuto":4,"completo":true}
+Partition:0	Offset:1	{"jugador":8,"minuto":9,"completo":false}
+Partition:0	Offset:2	{"jugador":8,"minuto":15,"completo":true}
