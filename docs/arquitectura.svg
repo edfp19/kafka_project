@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" role="img" aria-label="Del productor a Spark: cómo viaja cada pase">
+  <style>
+    svg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+    }
+    .bg { fill: #ffffff; }
+    .ink { fill: #1f2328; }
+    .quiet { fill: #59636e; }
+    .band { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
+    .kafka-band { fill: #c96442; fill-opacity: 0.10; stroke: #c96442; stroke-width: 1.75; }
+    .box { fill: none; stroke: #6e7781; stroke-width: 1.25; }
+    .pill { fill: none; stroke: #6e7781; stroke-width: 1; stroke-dasharray: 4 3; }
+    .connector { fill: none; stroke: #6e7781; stroke-width: 1.25; }
+    .arrow-head { fill: #6e7781; }
+    .title { font-size: 15px; font-weight: 600; }
+    .name { font-weight: 600; }
+    .sub { font-size: 11.5px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .ink { fill: #e6edf3; }
+      .quiet { fill: #9198a1; }
+      .band { fill: #161b22; stroke: #30363d; }
+      .kafka-band { fill: #e08261; fill-opacity: 0.12; stroke: #e08261; }
+      .box { stroke: #8b949e; }
+      .pill { stroke: #8b949e; }
+      .connector { stroke: #8b949e; }
+      .arrow-head { fill: #8b949e; }
+    }
+  </style>
+  <defs>
+    <marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" class="arrow-head"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="540" rx="12" class="bg"/>
+
+  <text x="24" y="30" class="ink title">Del productor a Spark: cómo viaja cada pase</text>
+
+  <!-- Franja superior: WSL2 · Productor y control -->
+  <g>
+    <rect x="24" y="44" width="712" height="104" rx="10" class="band"/>
+    <text x="720" y="65" text-anchor="end" class="quiet sub">WSL2 · Productor y control</text>
+  </g>
+  <g>
+    <rect x="80" y="76" width="240" height="56" rx="8" class="box"/>
+    <text x="200" y="100" text-anchor="middle" class="ink name">producir_pases.py</text>
+    <text x="200" y="116" text-anchor="middle" class="quiet sub">Envía JSON + key "8-min"</text>
+  </g>
+  <g>
+    <rect x="440" y="76" width="240" height="56" rx="8" class="box"/>
+    <text x="560" y="100" text-anchor="middle" class="ink name">leer_pases.py</text>
+    <text x="560" y="116" text-anchor="middle" class="quiet sub">Control (sin auto-commit)</text>
+  </g>
+
+  <!-- Puerto publicado -->
+  <g>
+    <rect x="270" y="160" width="220" height="28" rx="14" class="pill"/>
+    <text x="380" y="178" text-anchor="middle" class="ink sub">127.0.0.1:9092 → 9092/tcp</text>
+  </g>
+
+  <!-- Franja central: Kafka KRaft -->
+  <g>
+    <rect x="24" y="200" width="712" height="92" rx="10" class="kafka-band"/>
+    <text x="40" y="221" class="ink name">Kafka KRaft · tópico "pases" (partición 0, réplica 1)</text>
+    <text x="720" y="221" text-anchor="end" class="quiet sub">Docker · apache/kafka:4.4.0</text>
+  </g>
+  <g>
+    <rect x="40" y="232" width="158" height="44" rx="6" class="box"/>
+    <text x="119" y="258" text-anchor="middle" class="ink">0 · min 4 ✓</text>
+  </g>
+  <g>
+    <rect x="214" y="232" width="158" height="44" rx="6" class="box"/>
+    <text x="293" y="258" text-anchor="middle" class="ink">1 · min 9 ✗</text>
+  </g>
+  <g>
+    <rect x="388" y="232" width="158" height="44" rx="6" class="box"/>
+    <text x="467" y="258" text-anchor="middle" class="ink">2 · min 15 ✓</text>
+  </g>
+  <g>
+    <rect x="562" y="232" width="158" height="44" rx="6" class="box"/>
+    <text x="641" y="258" text-anchor="middle" class="ink">3 · min 22 ✓</text>
+  </g>
+
+  <!-- Franja inferior: WSL2 · Spark -->
+  <g>
+    <rect x="24" y="324" width="712" height="192" rx="10" class="band"/>
+    <text x="720" y="345" text-anchor="end" class="quiet sub">WSL2 · procesar_pases.py · PySpark 4.2.1</text>
+  </g>
+  <g>
+    <rect x="40" y="356" width="188" height="56" rx="8" class="box"/>
+    <text x="134" y="380" text-anchor="middle" class="ink name">readStream</text>
+    <text x="134" y="396" text-anchor="middle" class="quiet sub">earliest · localhost:9092</text>
+  </g>
+  <g>
+    <rect x="260" y="356" width="244" height="56" rx="8" class="box"/>
+    <text x="382" y="380" text-anchor="middle" class="ink name">from_json + dropDuplicates</text>
+    <text x="382" y="396" text-anchor="middle" class="quiet sub">jugador, minuto</text>
+  </g>
+  <g>
+    <rect x="536" y="356" width="184" height="56" rx="8" class="box"/>
+    <text x="628" y="380" text-anchor="middle" class="ink name">groupBy("jugador")</text>
+    <text x="628" y="396" text-anchor="middle" class="quiet sub">66.7 % → 75.0 %</text>
+  </g>
+  <g>
+    <rect x="260" y="444" width="244" height="56" rx="8" class="box"/>
+    <text x="382" y="468" text-anchor="middle" class="ink name">checkpoints/pases/</text>
+    <text x="382" y="484" text-anchor="middle" class="quiet sub">offsets/ · commits/ · state/</text>
+  </g>
+  <g>
+    <rect x="536" y="444" width="184" height="56" rx="8" class="box"/>
+    <text x="628" y="468" text-anchor="middle" class="ink name">Consola + evidencias/</text>
+    <text x="628" y="484" text-anchor="middle" class="quiet sub">spark.log · [PROGRESO]</text>
+  </g>
+
+  <!-- Conectores y etiquetas -->
+  <g class="connector">
+    <path d="M200 132V198" marker-end="url(#arq-arrow)"/>
+    <path d="M560 200V134" marker-end="url(#arq-arrow)"/>
+    <path d="M134 292V354" marker-end="url(#arq-arrow)"/>
+    <path d="M228 384H258" marker-end="url(#arq-arrow)"/>
+    <path d="M504 384H534" marker-end="url(#arq-arrow)"/>
+    <path d="M382 412V442" marker-end="url(#arq-arrow)"/>
+    <path d="M628 412V442" marker-end="url(#arq-arrow)"/>
+  </g>
+  <text x="208" y="178" class="quiet sub">publica</text>
+  <text x="568" y="178" class="quiet sub">relectura sin borrar</text>
+  <text x="142" y="312" class="quiet sub">subscribe "pases"</text>
+</svg>
