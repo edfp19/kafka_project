@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
+  <title id="t">Jugador 8: del pase en la cancha a la precisión en Spark</title>
+  <desc id="d">Cancha con los cuatro pases del jugador 8 (minutos 4, 9, 15 y 22; el del minuto 9 falla). Los cuatro llegan al tópico pases de Kafka en los offsets 0 a 3. Spark procesa el microlote 0 (offsets 0 a 3, tres filas, 2 de 3, 66,7 %) y el microlote 1 (offset 3 a 4, una fila, 3 de 4, 75,0 %).</desc>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ffffff"/>
+    </marker>
+    <marker id="punta-clave" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ffd23f"/>
+    </marker>
+  </defs>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    text { fill: #15171a; font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; }
+    .titulo { font-size: 28px; font-weight: 700; letter-spacing: -0.6px; }
+    .seccion { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .meta { font-size: 12.5px; fill: #5b5e63; }
+    .col { font-size: 11px; fill: #5b5e63; letter-spacing: 0.3px; }
+    .reg { font-size: 13.5px; }
+    .tenue { fill: #5b5e63; }
+    .falla { fill: #b42a1a; }
+    .linea { fill: none; stroke: #ffffff; stroke-opacity: 0.62; stroke-width: 1.6; }
+    .regla { stroke: #d5d0c2; stroke-width: 1; }
+    .regla-fuerte { stroke: #15171a; stroke-width: 1.5; }
+    .min { font-size: 15px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- Lámina -->
+  <rect x="0.5" y="0.5" width="1199" height="639" rx="14" fill="#f5f3ec" stroke="#d5d0c2"/>
+
+  <!-- Encabezado -->
+  <text x="56" y="70" class="titulo">Jugador 8 · cuatro pases, un tópico, una cifra</text>
+  <text x="1144" y="70" class="meta mono" text-anchor="end">apache/kafka:4.4.0 · pyspark 4.2.1</text>
+  <line x1="56" y1="96" x2="1144" y2="96" class="regla-fuerte"/>
+
+  <!-- ===================== Cancha (105 × 68 m, escala 5,714 px/m) ===================== -->
+  <g transform="translate(70 142)">
+    <!-- césped con franjas de corte -->
+    <rect x="-14" y="-14" width="628" height="417" rx="4" fill="#1d4b35"/>
+    <g fill="#20523a">
+      <rect x="0" y="-14" width="60" height="417"/>
+      <rect x="120" y="-14" width="60" height="417"/>
+      <rect x="240" y="-14" width="60" height="417"/>
+      <rect x="360" y="-14" width="60" height="417"/>
+      <rect x="480" y="-14" width="60" height="417"/>
+    </g>
+
+    <!-- líneas reglamentarias -->
+    <rect x="0" y="0" width="600" height="389" class="linea"/>
+    <line x1="300" y1="0" x2="300" y2="389" class="linea"/>
+    <circle cx="300" cy="194.5" r="52.3" class="linea"/>
+    <circle cx="300" cy="194.5" r="2.6" fill="#ffffff" fill-opacity="0.62"/>
+    <!-- área izquierda -->
+    <rect x="0" y="79.3" width="94.3" height="230.4" class="linea"/>
+    <rect x="0" y="142.2" width="31.4" height="104.7" class="linea"/>
+    <circle cx="62.9" cy="194.5" r="2.4" fill="#ffffff" fill-opacity="0.62"/>
+    <path d="M94.3 152.7 A52.3 52.3 0 0 1 94.3 236.3" class="linea"/>
+    <rect x="-11.4" y="173.6" width="11.4" height="41.8" class="linea"/>
+    <!-- área derecha -->
+    <rect x="505.7" y="79.3" width="94.3" height="230.4" class="linea"/>
+    <rect x="568.6" y="142.2" width="31.4" height="104.7" class="linea"/>
+    <circle cx="537.1" cy="194.5" r="2.4" fill="#ffffff" fill-opacity="0.62"/>
+    <path d="M505.7 152.7 A52.3 52.3 0 0 0 505.7 236.3" class="linea"/>
+    <rect x="600" y="173.6" width="11.4" height="41.8" class="linea"/>
+    <!-- esquinas -->
+    <path d="M5.7 0 A5.7 5.7 0 0 1 0 5.7 M594.3 0 A5.7 5.7 0 0 0 600 5.7 M0 383.3 A5.7 5.7 0 0 1 5.7 389 M600 383.3 A5.7 5.7 0 0 0 594.3 389" class="linea"/>
+
+    <!-- pases del jugador 8 (ataca hacia la derecha) -->
+    <g fill="none" stroke-linecap="round">
+      <line x1="140" y1="304" x2="244" y2="236" stroke="#ffffff" stroke-width="2.6" marker-end="url(#punta)"/>
+      <line x1="248" y1="112" x2="372" y2="72" stroke="#ff8a78" stroke-width="2.6" stroke-dasharray="7 6"/>
+      <line x1="330" y1="252" x2="438" y2="298" stroke="#ffffff" stroke-width="2.6" marker-end="url(#punta)"/>
+      <line x1="438" y1="160" x2="540" y2="203" stroke="#ffd23f" stroke-width="4.5" marker-end="url(#punta-clave)"/>
+    </g>
+    <!-- cruz del pase perdido -->
+    <path d="M372 64 l10 10 M382 64 l-10 10" stroke="#ff8a78" stroke-width="2.6" stroke-linecap="round" transform="translate(-5 3)"/>
+    <!-- orígenes -->
+    <circle cx="140" cy="304" r="4.5" fill="#ffffff"/>
+    <circle cx="248" cy="112" r="4.5" fill="#ff8a78"/>
+    <circle cx="330" cy="252" r="4.5" fill="#ffffff"/>
+    <circle cx="438" cy="160" r="12" fill="#ffd23f"/>
+    <text x="438" y="165" text-anchor="middle" font-size="13" font-weight="700">8</text>
+    <!-- minutos -->
+    <text x="118" y="326" class="min">4'</text>
+    <text x="222" y="134" class="min" style="fill:#ffb3a6">9'</text>
+    <text x="304" y="275" class="min">15'</text>
+    <text x="404" y="146" class="min" style="fill:#ffd23f;font-size:18px">22'</text>
+  </g>
+
+  <!-- leyenda de la cancha -->
+  <g transform="translate(56 574)">
+    <line x1="0" y1="-4" x2="26" y2="-4" stroke="#15171a" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="36" y="0" class="meta">completo</text>
+    <line x1="112" y1="-4" x2="138" y2="-4" stroke="#b42a1a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <text x="148" y="0" class="meta">fallado</text>
+    <rect x="216" y="-9" width="26" height="10" fill="#ffd23f"/>
+    <text x="252" y="0" class="meta">publicado con Spark ya leyendo</text>
+    <path d="M520 -4 h40 m-7 -5 l7 5 l-7 5" fill="none" stroke="#5b5e63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="570" y="0" class="meta">ataque</text>
+  </g>
+
+  <!-- ===================== Kafka ===================== -->
+  <text x="728" y="140" class="seccion">Kafka · tópico pases</text>
+  <text x="1144" y="140" class="meta mono" text-anchor="end">partición 0</text>
+  <line x1="728" y1="154" x2="1144" y2="154" class="regla"/>
+  <text x="728" y="176" class="col mono">offset</text>
+  <text x="782" y="176" class="col mono">valor</text>
+
+  <g class="mono">
+    <text x="752" y="204" class="reg" text-anchor="end">0</text>
+    <text x="782" y="204" class="reg">{"jugador":8,"minuto":4,"completo":true}</text>
+    <text x="752" y="234" class="reg" text-anchor="end">1</text>
+    <text x="782" y="234" class="reg">{"jugador":8,"minuto":9,"completo":<tspan class="falla" font-weight="700">false</tspan>}</text>
+    <text x="752" y="264" class="reg" text-anchor="end">2</text>
+    <text x="782" y="264" class="reg">{"jugador":8,"minuto":15,"completo":true}</text>
+    <rect x="720" y="276" width="432" height="28" fill="#ffd23f"/>
+    <text x="752" y="294" class="reg" text-anchor="end" font-weight="700">3</text>
+    <text x="782" y="294" class="reg" font-weight="700">{"jugador":8,"minuto":22,"completo":true}</text>
+  </g>
+  <text x="728" y="330" class="meta">Leer no borra: otro lector desde el inicio vuelve a ver los cuatro.</text>
+
+  <!-- ===================== Spark ===================== -->
+  <line x1="728" y1="360" x2="1144" y2="360" class="regla-fuerte"/>
+  <text x="728" y="392" class="seccion">Spark · precisión del jugador 8</text>
+
+  <text x="723" y="486" font-size="86" font-weight="700" letter-spacing="-3">75.0%</text>
+  <text x="1144" y="458" text-anchor="end" font-size="26" font-weight="700" letter-spacing="-0.4">3 de 4</text>
+  <text x="1144" y="482" text-anchor="end" class="meta">pases completos</text>
+
+  <line x1="728" y1="514" x2="1144" y2="514" class="regla"/>
+  <g class="mono">
+    <text x="728" y="534" class="col">lote</text>
+    <text x="790" y="534" class="col">offsets</text>
+    <text x="896" y="534" class="col">filas</text>
+    <text x="970" y="534" class="col">acumulado</text>
+    <text x="1144" y="534" class="col" text-anchor="end">precisión</text>
+
+    <text x="728" y="562" class="reg tenue">0</text>
+    <text x="790" y="562" class="reg tenue">0 → 3</text>
+    <text x="896" y="562" class="reg tenue">3</text>
+    <text x="970" y="562" class="reg tenue">2/3</text>
+    <text x="1144" y="562" class="reg tenue" text-anchor="end">66.7%</text>
+
+    <rect x="720" y="574" width="432" height="28" fill="#ffd23f"/>
+    <text x="728" y="592" class="reg" font-weight="700">1</text>
+    <text x="790" y="592" class="reg" font-weight="700">3 → 4</text>
+    <text x="896" y="592" class="reg" font-weight="700">1</text>
+    <text x="970" y="592" class="reg" font-weight="700">3/4</text>
+    <text x="1144" y="592" class="reg" font-weight="700" text-anchor="end">75.0%</text>
+  </g>
+  <text x="728" y="622" class="meta">Offset final = próxima posición; el checkpoint retoma desde ahí.</text>
+</svg>

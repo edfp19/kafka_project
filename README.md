@@ -2,6 +2,8 @@
 
 Pipeline mínimo de streaming que sigue cuatro pases en JSON del jugador `8` (minutos `4`, `9`, `15` y `22`) desde un productor en Python hasta Spark Structured Streaming, pasando por Apache Kafka en modo KRaft.
 
+![Jugador 8: cuatro pases en la cancha (el del minuto 9 falla), registrados en Kafka en los offsets 0 a 3; Spark pasa de 2/3 (66.7 %) en el lote 0 a 3/4 (75.0 %) en el lote 1](docs/diagrama_pases.svg)
+
 ## Arquitectura
 
 ![Del productor a Spark: cómo viaja cada pase](docs/arquitectura.svg)
@@ -21,6 +23,7 @@ Los clientes de WSL entran por `127.0.0.1:9092`; Kafka guarda cada pase en un of
 - `leer_pases.py`: lector de control que relee la partición `0` desde el inicio sin commitear offsets.
 - `procesar_pases.py`: consulta PySpark (`local[2]`, `startingOffsets="earliest"`, `dropDuplicates`, `groupBy("jugador")`, checkpoint en `./checkpoints/pases`).
 - `test_calculo.py`: 5 pruebas unitarias de la agregación sin Kafka.
+- `docs/diagrama_pases.svg`: lámina dibujada a mano en SVG: cancha reglamentaria con los cuatro pases, los registros del tópico `pases` (offsets `0` a `3`) y la precisión de Spark por microlote.
 - `docs/arquitectura.svg`: diagrama de arquitectura del recorrido punta a punta.
 - `evidencias/`: salidas capturadas del tópico, los mensajes y Spark.
 
